@@ -10,27 +10,27 @@ See: .planning/PROJECT.md (updated 2026-03-01)
 ## Current Position
 
 Phase: 1 of 3 (Streaming Pipeline + Persona Foundation)
-Plan: 2 of 6 in current phase
+Plan: 3 of 6 in current phase
 Status: Executing
-Last activity: 2026-03-03 — Completed 01-02 WebSocket transport and audio capture
+Last activity: 2026-03-03 — Completed 01-03 Deepgram STT bridge
 
-Progress: [██░░░░░░░░] 20%
+Progress: [███░░░░░░░] 30%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
+- Total plans completed: 3
 - Average duration: 2min
-- Total execution time: 4min
+- Total execution time: 6min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1 | 2 | 4min | 2min |
+| 1 | 3 | 6min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (2min), 01-02 (2min)
+- Last 5 plans: 01-01 (2min), 01-02 (2min), 01-03 (2min)
 - Trend: stable
 
 *Updated after each plan completion*
@@ -51,6 +51,9 @@ Recent decisions affecting current work:
 - Sentence-boundary streaming LLM → TTS: required to hit 700ms TTFA
 - Persistent ElevenLabs WebSocket per session: avoids 180-280ms per-turn TLS handshake cost
 - Memory layer (v2): cannot evaluate memory quality without a working pipeline first
+- Buffer-to-ArrayBuffer conversion for Deepgram SDK send() type compatibility
+- STT connects eagerly in Session constructor so Deepgram is ready before first audio
+- Duplicate processing transitions (transcript + audio-stop) are harmless state machine no-ops
 
 ### Pending Todos
 
@@ -63,5 +66,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-03
-Stopped at: Completed 01-02-PLAN.md (WebSocket transport and audio capture)
+Stopped at: Completed 01-03-PLAN.md (Deepgram STT bridge)
 Resume file: None
