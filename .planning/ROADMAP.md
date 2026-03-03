@@ -28,15 +28,15 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. The tutor maintains a consistent personality across the conversation and does not drift into sycophancy or excessive formality
   4. The live transcript shows what the tutor is saying in real time as audio plays
   5. Long sessions (15+ turns) do not cause persona drift — conversation history is bounded
-**Plans**: TBD
+**Plans:** 6 plans
 
 Plans:
-- [ ] 01-01: Project scaffold — Node/TypeScript monorepo, Fastify server, React+Vite client, Vitest, shared types
-- [ ] 01-02: WebSocket audio pipeline — browser AudioWorklet PCM capture, server WebSocket session handler, SessionManager state machine
-- [ ] 01-03: STT bridge — Deepgram Nova 3 streaming integration with `speech_final` guard and KeepAlive
-- [ ] 01-04: LLM orchestrator — GPT-4 streaming with system prompt, persona constraints, sentence-boundary detection
-- [ ] 01-05: TTS bridge — ElevenLabs multilingual v2 persistent WebSocket, sentence-queued audio forwarding to browser
-- [ ] 01-06: Browser playback + UI — push-to-talk interface, AudioContext scheduled playback, live transcript display
+- [ ] 01-01-PLAN.md — Monorepo scaffold with shared types, Fastify server, React+Vite client
+- [ ] 01-02-PLAN.md — WebSocket session handler, AudioWorklet PCM capture, Session state machine
+- [ ] 01-03-PLAN.md — Deepgram Nova 3 STT bridge with speech_final guard and KeepAlive
+- [ ] 01-04-PLAN.md — LLM orchestrator with system prompt, persona, sentence-boundary streaming
+- [ ] 01-05-PLAN.md — ElevenLabs TTS bridge with persistent WebSocket and flush
+- [ ] 01-06-PLAN.md — Browser playback, push-to-talk UI, live transcript, end-to-end verification
 
 ### Phase 2: Post-Session Summary
 **Goal**: After a conversation ends, the learner sees a summary of what they practiced — vocabulary introduced, mistakes made, topics covered
