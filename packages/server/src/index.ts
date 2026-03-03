@@ -1,7 +1,7 @@
 import Fastify from "fastify";
 import cors from "@fastify/cors";
 import websocket from "@fastify/websocket";
-import type { ServerMessage } from "@voice-bot/shared/types";
+import { sessionHandler } from "./ws/session-handler.js";
 
 const PORT = Number(process.env.PORT) || 3001;
 
@@ -17,25 +17,7 @@ app.get("/health", async () => {
   return { status: "ok" };
 });
 
-app.register(async (fastify) => {
-  fastify.get("/ws", { websocket: true }, (socket) => {
-    app.log.info("WebSocket client connected");
-
-    const welcome: ServerMessage = {
-      type: "session-started",
-      sessionId: "placeholder",
-    };
-    socket.send(JSON.stringify(welcome));
-
-    socket.on("message", (data: Buffer) => {
-      app.log.info({ msg: "Received message", size: data.byteLength });
-    });
-
-    socket.on("close", () => {
-      app.log.info("WebSocket client disconnected");
-    });
-  });
-});
+await app.register(sessionHandler);
 
 try {
   await app.listen({ port: PORT, host: "0.0.0.0" });
