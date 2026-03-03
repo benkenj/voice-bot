@@ -7,7 +7,7 @@
 
 ### Voice Pipeline
 
-- [ ] **VOICE-01**: User can press and hold a button to record speech, which is streamed to the server via WebSocket
+- [x] **VOICE-01**: User can press and hold a button to record speech, which is streamed to the server via WebSocket
 - [ ] **VOICE-02**: User's speech is transcribed in real time using Deepgram Nova 3 with English/Japanese multilingual support
 - [ ] **VOICE-03**: Tutor generates a conversational response via GPT-4 that streams token-by-token to the TTS stage
 - [ ] **VOICE-04**: Tutor's response is spoken aloud via ElevenLabs multilingual v2 with time-to-first-audio under 700ms
@@ -32,7 +32,7 @@
 
 ### Web UI
 
-- [ ] **UI-01**: User sees a minimal voice chat interface with a push-to-talk button and connection status indicator
+- [x] **UI-01**: User sees a minimal voice chat interface with a push-to-talk button and connection status indicator
 - [ ] **UI-02**: Live transcript displays what the tutor says in Japanese or English as audio plays
 - [ ] **UI-03**: After session ends, user can view the post-session summary with mistakes and vocabulary
 
@@ -85,7 +85,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| VOICE-01 | Phase 1 | Pending |
+| VOICE-01 | Phase 1 | Complete |
 | VOICE-02 | Phase 1 | Pending |
 | VOICE-03 | Phase 1 | Pending |
 | VOICE-04 | Phase 1 | Pending |
@@ -101,7 +101,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PERS-07 | Phase 1 | Pending |
 | POST-01 | Phase 2 | Pending |
 | POST-02 | Phase 2 | Pending |
-| UI-01 | Phase 1 | Pending |
+| UI-01 | Phase 1 | Complete |
 | UI-02 | Phase 1 | Pending |
 | UI-03 | Phase 2 | Pending |
 

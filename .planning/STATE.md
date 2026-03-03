@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-03-01)
 ## Current Position
 
 Phase: 1 of 3 (Streaming Pipeline + Persona Foundation)
-Plan: 0 of 6 in current phase
-Status: Ready to plan
-Last activity: 2026-03-02 — Roadmap created, requirements mapped to 3 phases
+Plan: 1 of 6 in current phase
+Status: Executing
+Last activity: 2026-03-03 — Completed 01-01 monorepo scaffold
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [█░░░░░░░░░] 10%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: —
-- Total execution time: —
+- Total plans completed: 1
+- Average duration: 2min
+- Total execution time: 2min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 1 | 1 | 2min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: —
-- Trend: —
+- Last 5 plans: 01-01 (2min)
+- Trend: baseline
 
 *Updated after each plan completion*
 
@@ -42,6 +42,8 @@ Progress: [░░░░░░░░░░] 0%
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
+- Server index.ts defers env.ts import so it boots without .env during early dev
+- Shared package exports raw .ts (not compiled JS) since consumers use tsx/vite
 - Modular pipeline over OpenAI Realtime API: ElevenLabs multilingual TTS handles EN/JP code-switching better
 - `speech_final` (not `is_final`) as sole LLM trigger: prevents duplicate concurrent calls
 - Sentence-boundary streaming LLM → TTS: required to hit 700ms TTFA
@@ -58,6 +60,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-02
-Stopped at: Roadmap created, STATE.md initialized — ready to run `/gsd:plan-phase 1`
+Last session: 2026-03-03
+Stopped at: Completed 01-01-PLAN.md (monorepo scaffold)
 Resume file: None
