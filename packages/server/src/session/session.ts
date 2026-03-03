@@ -5,6 +5,7 @@ import type { ServerMessage, SessionState } from "@voice-bot/shared/types";
 import { INACTIVITY_TIMEOUT } from "@voice-bot/shared/constants";
 import { DeepgramBridge } from "../stt/deepgram-bridge.js";
 import { LLMOrchestrator } from "../llm/orchestrator.js";
+import { ElevenLabsBridge } from "../tts/elevenlabs-bridge.js";
 
 export class Session extends EventEmitter {
   readonly sessionId: string;
@@ -12,6 +13,9 @@ export class Session extends EventEmitter {
   private inactivityTimer: ReturnType<typeof setTimeout> | null = null;
   private stt: DeepgramBridge;
   private llm: LLMOrchestrator;
+  private tts: ElevenLabsBridge;
+  private pendingSentences = 0;
+  private llmDone = false;
 
   constructor(
     readonly ws: WebSocket,
@@ -33,19 +37,50 @@ export class Session extends EventEmitter {
     });
     this.stt.connect();
 
+    this.tts = new ElevenLabsBridge(process.env.ELEVENLABS_API_KEY ?? "");
+    this.tts.on("audio", (chunk: Buffer) => {
+      this.sendAudioToClient(chunk);
+    });
+    this.tts.on("flush-done", () => {
+      this.pendingSentences--;
+      if (this.llmDone && this.pendingSentences <= 0) {
+        this.llmDone = false;
+        this.pendingSentences = 0;
+        this.transition("idle");
+        this.sendToClient({ type: "state-change", state: "idle" });
+        this.sendToClient({ type: "tutor-turn-done" });
+      }
+    });
+    this.tts.on("error", (err: Error) => {
+      this.emit("warn", `TTS error: ${err.message}`);
+      this.sendToClient({ type: "error", message: "Speech synthesis error" });
+    });
+    this.tts.connect();
+
     const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY ?? "" });
     this.llm = new LLMOrchestrator(openai);
 
     this.llm.on("token", (text: string) => {
       this.sendToClient({ type: "tutor-token", text });
     });
-    this.llm.on("sentence", (_text: string) => {
-      this.emit("llm-sentence", _text);
+    this.llm.on("sentence", (text: string) => {
+      this.pendingSentences++;
+      if (this.state !== "speaking") {
+        this.transition("speaking");
+        this.sendToClient({ type: "state-change", state: "speaking" });
+      }
+      this.tts.speak(text);
+      this.emit("llm-sentence", text);
       this.sendToClient({ type: "tutor-sentence-done" });
     });
     this.llm.on("done", () => {
-      this.sendToClient({ type: "tutor-turn-done" });
-      this.transition("idle");
+      this.llmDone = true;
+      if (this.pendingSentences <= 0) {
+        this.llmDone = false;
+        this.transition("idle");
+        this.sendToClient({ type: "state-change", state: "idle" });
+        this.sendToClient({ type: "tutor-turn-done" });
+      }
     });
     this.llm.on("error", (err: Error) => {
       this.emit("warn", `LLM error: ${err.message}`);
@@ -117,6 +152,7 @@ export class Session extends EventEmitter {
   teardown(): void {
     this.transition("ending");
     this.stt.close();
+    this.tts.close();
     this.clearInactivityTimer();
     this.sendToClient({ type: "session-ended" });
     this.removeAllListeners();
