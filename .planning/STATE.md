@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-03-01)
 ## Current Position
 
 Phase: 1 of 3 (Streaming Pipeline + Persona Foundation)
-Plan: 1 of 6 in current phase
+Plan: 2 of 6 in current phase
 Status: Executing
-Last activity: 2026-03-03 — Completed 01-01 monorepo scaffold
+Last activity: 2026-03-03 — Completed 01-02 WebSocket transport and audio capture
 
-Progress: [█░░░░░░░░░] 10%
+Progress: [██░░░░░░░░] 20%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
+- Total plans completed: 2
 - Average duration: 2min
-- Total execution time: 2min
+- Total execution time: 4min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1 | 1 | 2min | 2min |
+| 1 | 2 | 4min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (2min)
-- Trend: baseline
+- Last 5 plans: 01-01 (2min), 01-02 (2min)
+- Trend: stable
 
 *Updated after each plan completion*
 
@@ -44,6 +44,8 @@ Recent decisions affecting current work:
 
 - Server index.ts defers env.ts import so it boots without .env during early dev
 - Shared package exports raw .ts (not compiled JS) since consumers use tsx/vite
+- Session extends EventEmitter so pipeline stages subscribe to events without tight coupling
+- Binary WebSocket frames = audio PCM, text frames = JSON control messages
 - Modular pipeline over OpenAI Realtime API: ElevenLabs multilingual TTS handles EN/JP code-switching better
 - `speech_final` (not `is_final`) as sole LLM trigger: prevents duplicate concurrent calls
 - Sentence-boundary streaming LLM → TTS: required to hit 700ms TTFA
@@ -61,5 +63,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-03
-Stopped at: Completed 01-01-PLAN.md (monorepo scaffold)
+Stopped at: Completed 01-02-PLAN.md (WebSocket transport and audio capture)
 Resume file: None
