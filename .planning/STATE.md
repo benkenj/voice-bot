@@ -77,6 +77,7 @@ Recent decisions affecting current work:
 ### Pending Todos
 
 - Migrate LLM from OpenAI to Anthropic Claude (general)
+- Add configurable multi-provider LLM client (general)
 
 ### Blockers/Concerns
 
