@@ -1,0 +1,12 @@
+{
+  "name": "voice-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --parallel -r run dev",
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "typecheck": "pnpm -r run typecheck"
+  },
+  "packageManager": "pnpm@9.15.4"
+}
