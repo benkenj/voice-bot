@@ -1,20 +1,19 @@
 import { EventEmitter } from "node:events";
-import type OpenAI from "openai";
+import type { LLMProvider, LLMMessage } from "./provider.js";
 import { buildSystemPrompt } from "./system-prompt.js";
-
-type Message = { role: "system" | "user" | "assistant"; content: string };
 
 const MAX_HISTORY_TURNS = 20;
 const SENTENCE_BOUNDARY = /[.!?。！？]\s*$/;
 
 export class LLMOrchestrator extends EventEmitter {
-  private history: Message[] = [];
-  private openai: OpenAI;
+  private systemPrompt: string;
+  private history: LLMMessage[] = [];
+  private provider: LLMProvider;
 
-  constructor(openai: OpenAI) {
+  constructor(provider: LLMProvider) {
     super();
-    this.openai = openai;
-    this.history.push({ role: "system", content: buildSystemPrompt() });
+    this.provider = provider;
+    this.systemPrompt = buildSystemPrompt();
   }
 
   async generate(userText: string): Promise<void> {
@@ -22,19 +21,15 @@ export class LLMOrchestrator extends EventEmitter {
     this.trimHistory();
 
     try {
-      const stream = await this.openai.chat.completions.create({
-        model: "gpt-4o",
+      const stream = this.provider.stream({
+        system: this.systemPrompt,
         messages: this.history,
-        stream: true,
       });
 
       let sentenceBuffer = "";
       let fullResponse = "";
 
-      for await (const chunk of stream) {
-        const token = chunk.choices[0]?.delta?.content;
-        if (!token) continue;
-
+      for await (const token of stream) {
         fullResponse += token;
         sentenceBuffer += token;
         this.emit("token", token);
@@ -61,13 +56,11 @@ export class LLMOrchestrator extends EventEmitter {
   }
 
   reset(): void {
-    const systemPrompt = this.history[0];
-    this.history = [systemPrompt];
+    this.history = [];
   }
 
   private trimHistory(): void {
-    if (this.history.length <= MAX_HISTORY_TURNS + 1) return;
-    const systemPrompt = this.history[0];
-    this.history = [systemPrompt, ...this.history.slice(-(MAX_HISTORY_TURNS))];
+    if (this.history.length <= MAX_HISTORY_TURNS) return;
+    this.history = this.history.slice(-MAX_HISTORY_TURNS);
   }
 }

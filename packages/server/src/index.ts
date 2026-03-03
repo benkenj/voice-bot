@@ -1,9 +1,10 @@
+import { env } from "./env.js";
 import Fastify from "fastify";
 import cors from "@fastify/cors";
 import websocket from "@fastify/websocket";
 import { sessionHandler } from "./ws/session-handler.js";
 
-const PORT = Number(process.env.PORT) || 3001;
+const PORT = env.PORT;
 
 const app = Fastify({ logger: true });
 

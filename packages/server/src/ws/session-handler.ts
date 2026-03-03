@@ -35,6 +35,9 @@ export async function sessionHandler(fastify: FastifyInstance): Promise<void> {
           }
           const session = sessionManager.create(socket);
           sessionId = session.sessionId;
+          session.on("warn", (msg: string) => {
+            fastify.log.warn({ sessionId }, msg);
+          });
           session.sendToClient({
             type: "session-started",
             sessionId: session.sessionId,

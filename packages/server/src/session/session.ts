@@ -1,10 +1,11 @@
 import { EventEmitter } from "node:events";
-import OpenAI from "openai";
 import type { WebSocket } from "ws";
 import type { ServerMessage, SessionState } from "@voice-bot/shared/types";
 import { INACTIVITY_TIMEOUT } from "@voice-bot/shared/constants";
+import { env } from "../env.js";
 import { DeepgramBridge } from "../stt/deepgram-bridge.js";
 import { LLMOrchestrator } from "../llm/orchestrator.js";
+import { createProvider } from "../llm/provider.js";
 import { ElevenLabsBridge } from "../tts/elevenlabs-bridge.js";
 
 export class Session extends EventEmitter {
@@ -24,7 +25,7 @@ export class Session extends EventEmitter {
     super();
     this.sessionId = sessionId;
 
-    this.stt = new DeepgramBridge(process.env.DEEPGRAM_API_KEY ?? "");
+    this.stt = new DeepgramBridge(env.DEEPGRAM_API_KEY);
     this.stt.on("transcript", (text: string) => {
       this.resetInactivityTimer();
       this.sendToClient({ type: "user-transcript", text });
@@ -37,7 +38,7 @@ export class Session extends EventEmitter {
     });
     this.stt.connect();
 
-    this.tts = new ElevenLabsBridge(process.env.ELEVENLABS_API_KEY ?? "");
+    this.tts = new ElevenLabsBridge(env.ELEVENLABS_API_KEY);
     this.tts.on("audio", (chunk: Buffer) => {
       this.sendAudioToClient(chunk);
     });
@@ -57,8 +58,7 @@ export class Session extends EventEmitter {
     });
     this.tts.connect();
 
-    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY ?? "" });
-    this.llm = new LLMOrchestrator(openai);
+    this.llm = new LLMOrchestrator(createProvider(env.LLM_PROVIDER));
 
     this.llm.on("token", (text: string) => {
       this.sendToClient({ type: "tutor-token", text });
