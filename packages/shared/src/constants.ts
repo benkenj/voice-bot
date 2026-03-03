@@ -1,1 +1,7 @@
-export {};
+export const VOICE_ID = "8kgj5469z1URcH4MB2G4";
+export const SAMPLE_RATE = 24000;
+export const DEEPGRAM_SAMPLE_RATE = 16000;
+export const DEEPGRAM_KEEPALIVE_INTERVAL = 4000;
+export const MAX_HISTORY_TURNS = 12;
+export const INACTIVITY_TIMEOUT = 300000;
+export const MIN_RECORDING_DURATION = 500;
