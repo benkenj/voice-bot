@@ -2,11 +2,13 @@ import { EventEmitter } from "node:events";
 import type { WebSocket } from "ws";
 import type { ServerMessage, SessionState } from "@voice-bot/shared/types";
 import { INACTIVITY_TIMEOUT } from "@voice-bot/shared/constants";
+import { DeepgramBridge } from "../stt/deepgram-bridge.js";
 
 export class Session extends EventEmitter {
   readonly sessionId: string;
   private state: SessionState = "idle";
   private inactivityTimer: ReturnType<typeof setTimeout> | null = null;
+  private stt: DeepgramBridge;
 
   constructor(
     readonly ws: WebSocket,
@@ -14,6 +16,19 @@ export class Session extends EventEmitter {
   ) {
     super();
     this.sessionId = sessionId;
+
+    this.stt = new DeepgramBridge(process.env.DEEPGRAM_API_KEY ?? "");
+    this.stt.on("transcript", (text: string) => {
+      this.resetInactivityTimer();
+      this.sendToClient({ type: "user-transcript", text });
+      this.transition("processing");
+    });
+    this.stt.on("error", (err: unknown) => {
+      this.emit("warn", `STT error: ${err}`);
+      this.sendToClient({ type: "error", message: "Speech recognition error" });
+    });
+    this.stt.connect();
+
     this.resetInactivityTimer();
   }
 
@@ -49,7 +64,7 @@ export class Session extends EventEmitter {
     if (this.state !== "listening") return;
     this.resetInactivityTimer();
     this.emit("audio", pcm);
-    // Placeholder: STT bridge will consume this in plan 03
+    this.stt.send(pcm);
   }
 
   onRecordingStart(): void {
@@ -62,7 +77,6 @@ export class Session extends EventEmitter {
     this.resetInactivityTimer();
     this.transition("processing");
     this.sendToClient({ type: "state-change", state: "processing" });
-    // Placeholder: triggers STT finalization in plan 03
   }
 
   sendToClient(msg: ServerMessage): void {
@@ -77,6 +91,7 @@ export class Session extends EventEmitter {
 
   teardown(): void {
     this.transition("ending");
+    this.stt.close();
     this.clearInactivityTimer();
     this.sendToClient({ type: "session-ended" });
     this.removeAllListeners();
