@@ -9,21 +9,21 @@
 
 - [x] **VOICE-01**: User can press and hold a button to record speech, which is streamed to the server via WebSocket
 - [x] **VOICE-02**: User's speech is transcribed in real time using Deepgram Nova 3 with English/Japanese multilingual support
-- [ ] **VOICE-03**: Tutor generates a conversational response via GPT-4 that streams token-by-token to the TTS stage
+- [x] **VOICE-03**: Tutor generates a conversational response via GPT-4 that streams token-by-token to the TTS stage
 - [ ] **VOICE-04**: Tutor's response is spoken aloud via ElevenLabs multilingual v2 with time-to-first-audio under 700ms
-- [ ] **VOICE-05**: LLM output is fed to TTS at sentence boundaries (not after full response) to minimize latency
+- [x] **VOICE-05**: LLM output is fed to TTS at sentence boundaries (not after full response) to minimize latency
 - [ ] **VOICE-06**: ElevenLabs WebSocket connection is reused across turns within a session (no per-turn reconnection overhead)
 - [x] **VOICE-07**: Deepgram connection sends KeepAlive messages to prevent silent disconnection during learner pauses
 
 ### Tutor Personality
 
-- [ ] **PERS-01**: Tutor has a consistent personality, tone, and teaching style defined in the system prompt
-- [ ] **PERS-02**: Tutor seamlessly switches between English and Japanese mid-sentence, calibrated to N5 beginner level (mostly English with Japanese woven in)
+- [x] **PERS-01**: Tutor has a consistent personality, tone, and teaching style defined in the system prompt
+- [x] **PERS-02**: Tutor seamlessly switches between English and Japanese mid-sentence, calibrated to N5 beginner level (mostly English with Japanese woven in)
 - [ ] **PERS-03**: Tutor uses recast-based error correction — repeats the correct form naturally in the response without interrupting flow (max 2-3 corrections per turn)
 - [ ] **PERS-04**: Tutor initiates topics, asks unexpected follow-ups, and steers conversation rather than only responding to learner input
 - [ ] **PERS-05**: Tutor is encouraging but honest — does not praise every utterance; reserves explicit praise for genuine progress
-- [ ] **PERS-06**: Tutor outputs hiragana and katakana only (no kanji, no romaji) when writing Japanese
-- [ ] **PERS-07**: Conversation history is bounded to ~15 turns to prevent persona drift in long sessions
+- [x] **PERS-06**: Tutor outputs hiragana and katakana only (no kanji, no romaji) when writing Japanese
+- [x] **PERS-07**: Conversation history is bounded to ~15 turns to prevent persona drift in long sessions
 
 ### Post-Session
 
@@ -87,18 +87,18 @@ Which phases cover which requirements. Updated during roadmap creation.
 |-------------|-------|--------|
 | VOICE-01 | Phase 1 | Complete |
 | VOICE-02 | Phase 1 | Complete |
-| VOICE-03 | Phase 1 | Pending |
+| VOICE-03 | Phase 1 | Complete |
 | VOICE-04 | Phase 1 | Pending |
-| VOICE-05 | Phase 1 | Pending |
+| VOICE-05 | Phase 1 | Complete |
 | VOICE-06 | Phase 1 | Pending |
 | VOICE-07 | Phase 1 | Complete |
-| PERS-01 | Phase 1 | Pending |
-| PERS-02 | Phase 1 | Pending |
+| PERS-01 | Phase 1 | Complete |
+| PERS-02 | Phase 1 | Complete |
 | PERS-03 | Phase 3 | Pending |
 | PERS-04 | Phase 3 | Pending |
 | PERS-05 | Phase 3 | Pending |
-| PERS-06 | Phase 1 | Pending |
-| PERS-07 | Phase 1 | Pending |
+| PERS-06 | Phase 1 | Complete |
+| PERS-07 | Phase 1 | Complete |
 | POST-01 | Phase 2 | Pending |
 | POST-02 | Phase 2 | Pending |
 | UI-01 | Phase 1 | Complete |

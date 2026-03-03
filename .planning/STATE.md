@@ -10,27 +10,27 @@ See: .planning/PROJECT.md (updated 2026-03-01)
 ## Current Position
 
 Phase: 1 of 3 (Streaming Pipeline + Persona Foundation)
-Plan: 3 of 6 in current phase
+Plan: 4 of 6 in current phase
 Status: Executing
-Last activity: 2026-03-03 — Completed 01-03 Deepgram STT bridge
+Last activity: 2026-03-03 — Completed 01-04 LLM orchestrator and tutor persona
 
-Progress: [███░░░░░░░] 30%
+Progress: [████░░░░░░] 40%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
+- Total plans completed: 4
 - Average duration: 2min
-- Total execution time: 6min
+- Total execution time: 7min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1 | 3 | 6min | 2min |
+| 1 | 4 | 7min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (2min), 01-02 (2min), 01-03 (2min)
+- Last 5 plans: 01-01 (2min), 01-02 (2min), 01-03 (2min), 01-04 (1min)
 - Trend: stable
 
 *Updated after each plan completion*
@@ -54,6 +54,9 @@ Recent decisions affecting current work:
 - Buffer-to-ArrayBuffer conversion for Deepgram SDK send() type compatibility
 - STT connects eagerly in Session constructor so Deepgram is ready before first audio
 - Duplicate processing transitions (transcript + audio-stop) are harmless state machine no-ops
+- State machine relaxed for LLM: idle->processing (greeting), processing->idle (LLM done pre-TTS)
+- Sentence boundary regex covers EN (.!?) and JP punctuation for TTS chunking
+- LLM greeting fires eagerly in constructor so tutor speaks first
 
 ### Pending Todos
 
@@ -66,5 +69,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-03
-Stopped at: Completed 01-03-PLAN.md (Deepgram STT bridge)
+Stopped at: Completed 01-04-PLAN.md (LLM orchestrator and tutor persona)
 Resume file: None
