@@ -1,14 +1,17 @@
 import { EventEmitter } from "node:events";
+import OpenAI from "openai";
 import type { WebSocket } from "ws";
 import type { ServerMessage, SessionState } from "@voice-bot/shared/types";
 import { INACTIVITY_TIMEOUT } from "@voice-bot/shared/constants";
 import { DeepgramBridge } from "../stt/deepgram-bridge.js";
+import { LLMOrchestrator } from "../llm/orchestrator.js";
 
 export class Session extends EventEmitter {
   readonly sessionId: string;
   private state: SessionState = "idle";
   private inactivityTimer: ReturnType<typeof setTimeout> | null = null;
   private stt: DeepgramBridge;
+  private llm: LLMOrchestrator;
 
   constructor(
     readonly ws: WebSocket,
@@ -22,12 +25,34 @@ export class Session extends EventEmitter {
       this.resetInactivityTimer();
       this.sendToClient({ type: "user-transcript", text });
       this.transition("processing");
+      this.llm.generate(text);
     });
     this.stt.on("error", (err: unknown) => {
       this.emit("warn", `STT error: ${err}`);
       this.sendToClient({ type: "error", message: "Speech recognition error" });
     });
     this.stt.connect();
+
+    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY ?? "" });
+    this.llm = new LLMOrchestrator(openai);
+
+    this.llm.on("token", (text: string) => {
+      this.sendToClient({ type: "tutor-token", text });
+    });
+    this.llm.on("sentence", (_text: string) => {
+      this.emit("llm-sentence", _text);
+      this.sendToClient({ type: "tutor-sentence-done" });
+    });
+    this.llm.on("done", () => {
+      this.sendToClient({ type: "tutor-turn-done" });
+      this.transition("idle");
+    });
+    this.llm.on("error", (err: Error) => {
+      this.emit("warn", `LLM error: ${err.message}`);
+      this.sendToClient({ type: "error", message: "Tutor generation error" });
+    });
+
+    this.llm.addGreeting();
 
     this.resetInactivityTimer();
   }
@@ -41,9 +66,9 @@ export class Session extends EventEmitter {
     if (prev === "ending") return;
 
     const allowed: Record<SessionState, SessionState[]> = {
-      idle: ["listening", "ending"],
+      idle: ["listening", "processing", "ending"],
       listening: ["processing", "ending"],
-      processing: ["speaking", "ending"],
+      processing: ["idle", "speaking", "ending"],
       speaking: ["idle", "ending"],
       ending: [],
     };
