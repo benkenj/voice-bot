@@ -1,3 +1,16 @@
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: milestone
+status: unknown
+last_updated: "2026-03-03T03:42:42.159Z"
+progress:
+  total_phases: 1
+  completed_phases: 0
+  total_plans: 6
+  completed_plans: 5
+---
+
 # Project State
 
 ## Project Reference
@@ -10,30 +23,31 @@ See: .planning/PROJECT.md (updated 2026-03-01)
 ## Current Position
 
 Phase: 1 of 3 (Streaming Pipeline + Persona Foundation)
-Plan: 4 of 6 in current phase
+Plan: 6 of 6 in current phase
 Status: Executing
-Last activity: 2026-03-03 — Completed 01-04 LLM orchestrator and tutor persona
+Last activity: 2026-03-03 — Completed 01-05 ElevenLabs TTS integration
 
-Progress: [████░░░░░░] 40%
+Progress: [████████░░] 83%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
+- Total plans completed: 5
 - Average duration: 2min
-- Total execution time: 7min
+- Total execution time: 8min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1 | 4 | 7min | 2min |
+| 1 | 5 | 8min | 2min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (2min), 01-02 (2min), 01-03 (2min), 01-04 (1min)
+- Last 5 plans: 01-01 (2min), 01-02 (2min), 01-03 (2min), 01-04 (1min), 01-05 (1min)
 - Trend: stable
 
 *Updated after each plan completion*
+| Phase 01 P05 | 1min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -57,6 +71,8 @@ Recent decisions affecting current work:
 - State machine relaxed for LLM: idle->processing (greeting), processing->idle (LLM done pre-TTS)
 - Sentence boundary regex covers EN (.!?) and JP punctuation for TTS chunking
 - LLM greeting fires eagerly in constructor so tutor speaks first
+- Pending sentence counter tracks LLM sentence vs TTS flush-done to know when speaking is complete
+- TTS connects eagerly in Session constructor alongside STT for connection readiness
 
 ### Pending Todos
 
@@ -69,5 +85,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-03-03
-Stopped at: Completed 01-04-PLAN.md (LLM orchestrator and tutor persona)
+Stopped at: Completed 01-05-PLAN.md (ElevenLabs TTS integration)
 Resume file: None

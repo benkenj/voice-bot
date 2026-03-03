@@ -10,9 +10,9 @@
 - [x] **VOICE-01**: User can press and hold a button to record speech, which is streamed to the server via WebSocket
 - [x] **VOICE-02**: User's speech is transcribed in real time using Deepgram Nova 3 with English/Japanese multilingual support
 - [x] **VOICE-03**: Tutor generates a conversational response via GPT-4 that streams token-by-token to the TTS stage
-- [ ] **VOICE-04**: Tutor's response is spoken aloud via ElevenLabs multilingual v2 with time-to-first-audio under 700ms
+- [x] **VOICE-04**: Tutor's response is spoken aloud via ElevenLabs multilingual v2 with time-to-first-audio under 700ms
 - [x] **VOICE-05**: LLM output is fed to TTS at sentence boundaries (not after full response) to minimize latency
-- [ ] **VOICE-06**: ElevenLabs WebSocket connection is reused across turns within a session (no per-turn reconnection overhead)
+- [x] **VOICE-06**: ElevenLabs WebSocket connection is reused across turns within a session (no per-turn reconnection overhead)
 - [x] **VOICE-07**: Deepgram connection sends KeepAlive messages to prevent silent disconnection during learner pauses
 
 ### Tutor Personality
@@ -88,9 +88,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | VOICE-01 | Phase 1 | Complete |
 | VOICE-02 | Phase 1 | Complete |
 | VOICE-03 | Phase 1 | Complete |
-| VOICE-04 | Phase 1 | Pending |
+| VOICE-04 | Phase 1 | Complete |
 | VOICE-05 | Phase 1 | Complete |
-| VOICE-06 | Phase 1 | Pending |
+| VOICE-06 | Phase 1 | Complete |
 | VOICE-07 | Phase 1 | Complete |
 | PERS-01 | Phase 1 | Complete |
 | PERS-02 | Phase 1 | Complete |
