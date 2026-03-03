@@ -76,7 +76,7 @@ Recent decisions affecting current work:
 
 ### Pending Todos
 
-None yet.
+- Migrate LLM from OpenAI to Anthropic Claude (general)
 
 ### Blockers/Concerns
 
